@@ -27,9 +27,12 @@ use wayland_protocols::{
 use wayland_protocols_plasma::blur::client::org_kde_kwin_blur;
 use wayland_protocols_wlr::layer_shell::v1::client::zwlr_layer_surface_v1;
 
-use crate::platform::linux::wayland::{display::WaylandDisplay, serial::SerialKind};
 use crate::platform::linux::{Globals, Output, WaylandClientStatePtr, get_window};
 use crate::platform::wgpu::{CompositorGpuHint, WgpuRenderer, WgpuSurfaceConfig};
+use crate::{
+    platform::linux::wayland::{display::WaylandDisplay, serial::SerialKind},
+    wgpu::WgpuContext,
+};
 use gpui::{
     AnyWindowHandle, Bounds, Capslock, Decorations, DevicePixels, GpuSpecs, Modifiers, Pixels,
     PlatformAtlas, PlatformDisplay, PlatformInput, PlatformInputHandler, PlatformWindow, Point,
@@ -1261,7 +1264,7 @@ impl PlatformWindow for WaylandWindow {
             .gpu_context
             .borrow()
             .as_ref()
-            .is_some_and(|ctx| ctx.supports_dual_source_blending())
+            .is_some_and(|ctx: &WgpuContext| ctx.supports_dual_source_blending())
     }
 
     fn minimize(&self) {

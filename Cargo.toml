@@ -1,10 +1,10 @@
 [workspace]
 members = [
-    ".",           
+    ".",
     "tooling/macros",
 ]
 default-members = [
-    ".",       
+    ".",
 ]
 resolver = "3"
 
@@ -157,12 +157,12 @@ oo7 = { version = "0.6", default-features = false, features = [
     "async-std",
     "native_crypto",
 ] }
-wgpu = "24"
+wgpu = "29"
 cosmic-text = "0.17.0"
 swash = "0.2.6"
 bytemuck = "1"
 
-ashpd = { version = "0.11", default-features = false, features = ["async-std"], optional = true }
+ashpd = { version = "0.13", default-features = false, features = ["async-io", "file_chooser", "open_uri", "settings"], optional = true }
 font-kit = { git = "https://github.com/zed-industries/font-kit", rev = "110523127440aefb11ce0cf280ae7c5071337ec5", package = "zed-font-kit", version = "0.14.1-zed", features = [
     "source-fontconfig-dlopen",
 ], optional = true }
@@ -416,6 +416,10 @@ path = "examples/legacy/window_positioning.rs"
 [[example]]
 name = "window_shadow"
 path = "examples/legacy/window_shadow.rs"
+
+[[example]]
+name = "gpui_bench_test"
+path = "examples/gpui_bench_test.rs"
 
 [profile.dev]
 split-debuginfo = "unpacked"

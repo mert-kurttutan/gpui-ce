@@ -3,6 +3,7 @@ use x11rb::connection::RequestConnection;
 
 use crate::platform::linux::X11ClientStatePtr;
 use crate::platform::wgpu::{CompositorGpuHint, WgpuRenderer, WgpuSurfaceConfig};
+use crate::wgpu::WgpuContext;
 use gpui::{
     AnyWindowHandle, Bounds, Decorations, DevicePixels, ForegroundExecutor, GpuSpecs, Modifiers,
     Pixels, PlatformAtlas, PlatformDisplay, PlatformInput, PlatformInputHandler, PlatformWindow,
@@ -1511,7 +1512,7 @@ impl PlatformWindow for X11Window {
                     .gpu_context
                     .borrow()
                     .as_ref()
-                    .is_some_and(|ctx| ctx.supports_dual_source_blending())
+                    .is_some_and(|ctx: &WgpuContext| ctx.supports_dual_source_blending())
             })
             .unwrap_or_default()
     }
