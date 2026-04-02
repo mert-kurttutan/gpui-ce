@@ -162,6 +162,10 @@ cosmic-text = "0.17.0"
 swash = "0.2.6"
 bytemuck = "1"
 
+
+regex = "1.5"
+ttf-parser = "0.25"
+
 ashpd = { version = "0.13", default-features = false, features = ["async-io", "file_chooser", "open_uri", "settings"], optional = true }
 font-kit = { git = "https://github.com/zed-industries/font-kit", rev = "110523127440aefb11ce0cf280ae7c5071337ec5", package = "zed-font-kit", version = "0.14.1-zed", features = [
     "source-fontconfig-dlopen",
